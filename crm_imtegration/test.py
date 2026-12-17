@@ -1,6 +1,10 @@
+import os
 import requests
 
-API_KEY = "NTcwMTFlMmExZWE4M2Q3MGU5NTlhMjVmNmEzNTdiODA2NjMyY2FkMQ"
+API_KEY = os.getenv("CRM_API_KEY")
+if not API_KEY:
+    raise SystemExit("CRM_API_KEY is not set. Add it to .env or export it.")
+
 BASE_URL = "https://openapi.keycrm.app/v1"
 
 headers = {

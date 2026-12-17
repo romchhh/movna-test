@@ -36,6 +36,12 @@ yarn-error.log*
 # credentials
 credentials.json
 
+# python
+__pycache__/
+*.py[cod]
+crm_imtegration/logs/
+crm_imtegration/myenv/
+
 # vercel
 .vercel
 
