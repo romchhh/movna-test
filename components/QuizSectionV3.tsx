@@ -326,7 +326,7 @@ export default function QuizSectionV3({ isFormValid = true, formData, leadId }: 
             <span>{renderQuestionText(question.description, isHighlighted)}</span>
           </div>
         )}
-        {question.text && (
+        {question.text ? (
           <p
             style={{
               fontFamily: 'Craftwork Grotesk, sans-serif',
@@ -337,9 +337,10 @@ export default function QuizSectionV3({ isFormValid = true, formData, leadId }: 
               marginBottom: 'var(--spacing-question)',
             }}
           >
-            <strong>{question.id}.</strong> {renderQuestionText(question.text, isHighlighted)}
+            {question.id >= 7 && question.id <= 26 ? <strong>{question.id}) </strong> : null}
+            {renderQuestionText(question.text, isHighlighted)}
           </p>
-        )}
+        ) : null}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-option)' }}>
           {question.options.map((option, idx) => {
             const feedbackOn =
@@ -605,34 +606,38 @@ export default function QuizSectionV3({ isFormValid = true, formData, leadId }: 
                   className="relative shadow-xl"
                   style={{ background: '#0E4486', borderRadius: 'var(--border-radius)', overflow: 'hidden' }}
                 >
-                  <div
-                    className="relative"
-                    style={{
-                      paddingTop: 'var(--header-py)',
-                      paddingBottom: 'var(--header-py)',
-                      paddingLeft: 'var(--header-px)',
-                      paddingRight: 'var(--header-px)',
-                    }}
-                  >
-                    <h3
+                  {stepData.title ? (
+                    <div
+                      className="relative"
                       style={{
-                        fontFamily: 'Craftwork Grotesk, sans-serif',
-                        fontWeight: 700,
-                        fontSize: 'var(--title-size)',
-                        lineHeight: '120%',
-                        textAlign: 'center',
-                        color: '#FFFFFF',
-                        margin: 0,
+                        paddingTop: 'var(--header-py)',
+                        paddingBottom: 'var(--header-py)',
+                        paddingLeft: 'var(--header-px)',
+                        paddingRight: 'var(--header-px)',
                       }}
                     >
-                      {stepData.title}
-                    </h3>
-                  </div>
+                      <h3
+                        style={{
+                          fontFamily: 'Craftwork Grotesk, sans-serif',
+                          fontWeight: 700,
+                          fontSize: 'var(--title-size)',
+                          lineHeight: '120%',
+                          textAlign: 'center',
+                          color: '#FFFFFF',
+                          margin: 0,
+                        }}
+                      >
+                        {stepData.title}
+                      </h3>
+                    </div>
+                  ) : null}
                   <div
                     className="relative"
                     style={{
                       background: '#F1EEE9',
-                      borderRadius: '0 0 var(--border-radius) var(--border-radius)',
+                      borderRadius: stepData.title
+                        ? '0 0 var(--border-radius) var(--border-radius)'
+                        : 'var(--border-radius)',
                       padding: 'var(--content-padding)',
                       paddingTop: 'var(--content-pt)',
                     }}
@@ -745,7 +750,7 @@ export default function QuizSectionV3({ isFormValid = true, formData, leadId }: 
                       }}
                       onClick={handleNextStepAfterPass}
                     >
-                      {currentStepIndex >= placementSteps.length - 1 ? 'Завершити тест' : 'Наступний етап'}
+                      {currentStepIndex >= 2 ? 'Надіслати' : 'Далі'}
                     </button>
                   </div>
                 )}
@@ -771,7 +776,7 @@ export default function QuizSectionV3({ isFormValid = true, formData, leadId }: 
                       }}
                       onClick={handleCheckStep}
                     >
-                      Далі
+                      {currentStepIndex >= 2 ? 'Надіслати' : 'Далі'}
                     </button>
                   </div>
                 )}

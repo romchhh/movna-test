@@ -25,15 +25,6 @@ placementSteps.forEach((st) => {
   });
 });
 
-function getResultCategory(score: number) {
-  const band = resultBandFromScore(score);
-  return {
-    range: band.rangeLabel,
-    level: band.title,
-    text: band.body,
-  };
-}
-
 export default function ResultsSectionV3({ score, totalQuestions }: ResultsSectionProps) {
   const [userAnswers, setUserAnswers] = useState<Record<number, string>>({});
   const [showAnswers, setShowAnswers] = useState(false);
@@ -85,7 +76,6 @@ export default function ResultsSectionV3({ score, totalQuestions }: ResultsSecti
       </ReactMarkdown>
     );
   };
-  const currentResult = getResultCategory(score);
   const currentBand = resultBandFromScore(score);
   const orderedBands = [
     currentBand,
@@ -259,7 +249,7 @@ export default function ResultsSectionV3({ score, totalQuestions }: ResultsSecti
                 margin: '0',
                 opacity: 0.9
               }}>
-                {currentResult.level}
+                Якщо ви набрали:
               </p>
             </div>
 
@@ -381,11 +371,6 @@ export default function ResultsSectionV3({ score, totalQuestions }: ResultsSecti
                         textAlign: 'justify'
                       }}>
                         {band.rangeLabel}
-                        {isUserBand && (
-                          <span style={{ marginLeft: '8px', fontWeight: 600 }}>
-                            — ваш результат
-                          </span>
-                        )}
                       </h4>
                       <p style={{
                         fontFamily: 'Craftwork Grotesk, sans-serif',
@@ -522,10 +507,13 @@ export default function ResultsSectionV3({ score, totalQuestions }: ResultsSecti
                           color: '#0E4486',
                           margin: '0 0 12px 0',
                         }}>
-                          <strong>Питання {question.id}:</strong> {renderQuestionText(question.text)}
+                          {question.id >= 7 && question.id <= 26 ? (
+                            <strong>{question.id}) </strong>
+                          ) : null}
+                          {renderQuestionText(question.text)}
                         </p>
                       )}
-                      {!question.text && !(question as any).description && (
+                      {!question.text && !(question as any).description && question.id >= 7 && question.id <= 26 && (
                         <p style={{
                           fontFamily: 'Craftwork Grotesk, sans-serif',
                           fontWeight: 600,
@@ -534,7 +522,7 @@ export default function ResultsSectionV3({ score, totalQuestions }: ResultsSecti
                           color: '#0E4486',
                           margin: '0 0 12px 0',
                         }}>
-                          <strong>Питання {question.id}</strong>
+                          <strong>{question.id})</strong>
                         </p>
                       )}
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>

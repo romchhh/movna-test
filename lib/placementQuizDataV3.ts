@@ -62,8 +62,8 @@ export const correctAnswers: Record<number, string> = {
 export const placementSteps: QuizStep[] = [
   {
     stepNumber: 1,
-    title: 'Питання 1–6',
-    sectionDescription: 'Оберіть правильний варіант відповіді',
+    title: '',
+    sectionDescription: '',
     questions: [
       {
         id: 1,
@@ -77,7 +77,7 @@ export const placementSteps: QuizStep[] = [
       },
       {
         id: 2,
-        text: 'Яке речення звучить природно?',
+        text: '',
         options: [
           { label: 'What you did yesterday?', value: 'what-you-did' },
           { label: 'What did you did yesterday?', value: 'did-you-did' },
@@ -117,7 +117,7 @@ export const placementSteps: QuizStep[] = [
       },
       {
         id: 6,
-        text: 'Яке речення звучить природно?',
+        text: '',
         options: [
           { label: 'On my street has a new café.', value: 'street-has' },
           { label: 'On my street is new café.', value: 'street-is' },
@@ -129,8 +129,8 @@ export const placementSteps: QuizStep[] = [
   },
   {
     stepNumber: 2,
-    title: 'Питання 7–16',
-    sectionDescription: 'Оберіть правильний варіант відповіді',
+    title: '',
+    sectionDescription: '',
     questions: [
       {
         id: 7,
@@ -236,8 +236,8 @@ export const placementSteps: QuizStep[] = [
   },
   {
     stepNumber: 3,
-    title: 'Питання 17–26',
-    sectionDescription: 'Оберіть правильний варіант відповіді',
+    title: '',
+    sectionDescription: '',
     questions: [
       {
         id: 17,
@@ -343,8 +343,8 @@ export const placementSteps: QuizStep[] = [
   },
   {
     stepNumber: 4,
-    title: 'Питання 27–32',
-    sectionDescription: 'Оберіть правильний варіант відповіді',
+    title: '',
+    sectionDescription: '',
     questions: [
       {
         id: 27,
@@ -378,7 +378,7 @@ export const placementSteps: QuizStep[] = [
       },
       {
         id: 30,
-        text: 'Яке речення означає, що людина хотіла, щоб її спершу запитали?',
+        text: '',
         options: [
           { label: "I'd rather you told me the truth.", value: 'told-truth' },
           { label: "It's high time we left.", value: 'high-time' },
@@ -464,8 +464,8 @@ export const placementResultBands: PlacementResultBand[] = [
     max: 32,
     rangeLabel: '30–32 бали',
     title: "Високий пілотаж! Відшліфуємо нюанси разом 💎",
-    body: 'Ви блискуче пройшли випробування цього тесту! У вас уже впевнена англійська, але немає межі досконалості. Ми зв’яжемося з вами, щоб разом обрати, на чому зосередитися.',
-    crmSummary: 'рекомендація: високий рівень, зв’язатися для підбору фокусу',
+    body: "Ви блискуче пройшли випробування цього тесту! У вас уже впевнена англійська, але немає межі досконалості. Ми зв'яжемося з вами, щоб разом обрати, на чому зосередитися.",
+    crmSummary: "рекомендація: високий рівень, зв'язатися для підбору фокусу",
     level: 'C1+',
   },
 ];
