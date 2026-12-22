@@ -326,21 +326,70 @@ export default function QuizSectionV3({ isFormValid = true, formData, leadId }: 
             <span>{renderQuestionText(question.description, isHighlighted)}</span>
           </div>
         )}
-        {question.text ? (
-          <p
-            style={{
-              fontFamily: 'Craftwork Grotesk, sans-serif',
-              fontWeight: 400,
-              fontSize: 'var(--question-size)',
-              lineHeight: '150%',
-              color: isHighlighted ? '#F44336' : '#0E4486',
-              marginBottom: 'var(--spacing-question)',
-            }}
-          >
-            {question.id >= 7 && question.id <= 26 ? <strong>{question.id}) </strong> : null}
-            {renderQuestionText(question.text, isHighlighted)}
-          </p>
-        ) : null}
+        {(() => {
+          const lines = (question.text || '')
+            .split('\n')
+            .map((line) => line.trim())
+            .filter(Boolean);
+          const title = lines[0] || '';
+          const extra = lines.slice(1).join('\n');
+          const titleColor = isHighlighted ? '#F44336' : '#0E4486';
+          return (
+            <div style={{ marginBottom: 'var(--spacing-question)' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  justifyContent: 'space-between',
+                  gap: '12px',
+                  margin: extra ? '0 0 8px 0' : '0',
+                }}
+              >
+                <p
+                  style={{
+                    fontFamily: 'Craftwork Grotesk, sans-serif',
+                    fontWeight: 600,
+                    fontSize: 'var(--question-size)',
+                    lineHeight: '150%',
+                    color: titleColor,
+                    margin: 0,
+                    flex: 1,
+                  }}
+                >
+                  <strong>{question.id}) </strong>
+                  {title ? renderQuestionText(title, isHighlighted) : null}
+                </p>
+                <span
+                  aria-hidden="true"
+                  style={{
+                    fontFamily: 'Craftwork Grotesk, sans-serif',
+                    fontWeight: 600,
+                    fontSize: 'var(--question-size)',
+                    lineHeight: '150%',
+                    color: '#F44336',
+                    flexShrink: 0,
+                  }}
+                >
+                  *
+                </span>
+              </div>
+              {extra ? (
+                <p
+                  style={{
+                    fontFamily: 'Craftwork Grotesk, sans-serif',
+                    fontWeight: 400,
+                    fontSize: 'var(--question-size)',
+                    lineHeight: '150%',
+                    color: titleColor,
+                    margin: 0,
+                  }}
+                >
+                  {renderQuestionText(extra, isHighlighted)}
+                </p>
+              ) : null}
+            </div>
+          );
+        })()}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-option)' }}>
           {question.options.map((option, idx) => {
             const feedbackOn =
@@ -392,7 +441,10 @@ export default function QuizSectionV3({ isFormValid = true, formData, leadId }: 
                     />
                   )}
                 </div>
-                {option.label}
+                <span style={{ display: 'inline-flex', gap: '8px', alignItems: 'baseline' }}>
+                  <strong>{String.fromCharCode(65 + idx)}</strong>
+                  <span>{option.label}</span>
+                </span>
               </label>
             );
           })}

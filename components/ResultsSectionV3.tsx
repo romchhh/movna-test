@@ -498,33 +498,69 @@ export default function ResultsSectionV3({ score, totalQuestions }: ResultsSecti
                           <span>{renderQuestionText((question as any).description || '')}</span>
                         </div>
                       )}
-                      {question.text && (
-                        <p style={{
-                          fontFamily: 'Craftwork Grotesk, sans-serif',
-                          fontWeight: 600,
-                          fontSize: 'calc(var(--text-size) * 0.9)',
-                          lineHeight: '140%',
-                          color: '#0E4486',
-                          margin: '0 0 12px 0',
-                        }}>
-                          {question.id >= 7 && question.id <= 26 ? (
-                            <strong>{question.id}) </strong>
-                          ) : null}
-                          {renderQuestionText(question.text)}
-                        </p>
-                      )}
-                      {!question.text && !(question as any).description && question.id >= 7 && question.id <= 26 && (
-                        <p style={{
-                          fontFamily: 'Craftwork Grotesk, sans-serif',
-                          fontWeight: 600,
-                          fontSize: 'calc(var(--text-size) * 0.9)',
-                          lineHeight: '140%',
-                          color: '#0E4486',
-                          margin: '0 0 12px 0',
-                        }}>
-                          <strong>{question.id})</strong>
-                        </p>
-                      )}
+                      {(() => {
+                        const lines = (question.text || '')
+                          .split('\n')
+                          .map((line) => line.trim())
+                          .filter(Boolean);
+                        const title = lines[0] || '';
+                        const extra = lines.slice(1).join('\n');
+                        return (
+                          <div style={{ margin: '0 0 12px 0' }}>
+                            <div
+                              style={{
+                                display: 'flex',
+                                alignItems: 'flex-start',
+                                justifyContent: 'space-between',
+                                gap: '12px',
+                                margin: extra ? '0 0 6px 0' : '0',
+                              }}
+                            >
+                              <p
+                                style={{
+                                  fontFamily: 'Craftwork Grotesk, sans-serif',
+                                  fontWeight: 600,
+                                  fontSize: 'calc(var(--text-size) * 0.9)',
+                                  lineHeight: '140%',
+                                  color: '#0E4486',
+                                  margin: 0,
+                                  flex: 1,
+                                }}
+                              >
+                                <strong>{question.id}) </strong>
+                                {title ? renderQuestionText(title) : null}
+                              </p>
+                              <span
+                                aria-hidden="true"
+                                style={{
+                                  fontFamily: 'Craftwork Grotesk, sans-serif',
+                                  fontWeight: 600,
+                                  fontSize: 'calc(var(--text-size) * 0.9)',
+                                  lineHeight: '140%',
+                                  color: '#F44336',
+                                  flexShrink: 0,
+                                }}
+                              >
+                                *
+                              </span>
+                            </div>
+                            {extra ? (
+                              <p
+                                style={{
+                                  fontFamily: 'Craftwork Grotesk, sans-serif',
+                                  fontWeight: 500,
+                                  fontSize: 'calc(var(--text-size) * 0.9)',
+                                  lineHeight: '140%',
+                                  color: '#0E4486',
+                                  margin: 0,
+                                }}
+                              >
+                                {renderQuestionText(extra)}
+                              </p>
+                            ) : null}
+                          </div>
+                        );
+                      })()}
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                         {question.options.map((option) => {
                           const isSelected = userAnswer === option.value;
@@ -552,7 +588,8 @@ export default function ResultsSectionV3({ score, totalQuestions }: ResultsSecti
                                 color: selectedCorrect ? '#1B5E20' : selectedWrong ? '#B71C1C' : '#0E4486',
                               }}
                             >
-                              {option.label}
+                              <strong>{String.fromCharCode(65 + question.options.indexOf(option))}</strong>
+                              <span style={{ marginLeft: '8px' }}>{option.label}</span>
                               {isSelected && (
                                 <span style={{ marginLeft: '8px', fontWeight: 600 }}>
                                   — ваша відповідь

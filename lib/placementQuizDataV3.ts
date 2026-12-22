@@ -67,7 +67,7 @@ export const placementSteps: QuizStep[] = [
     questions: [
       {
         id: 1,
-        text: "I'm working from home this week.",
+        text: "Що це означає?\nI'm working from home this week.",
         options: [
           { label: 'Я завжди працюю з дому', value: 'always-home' },
           { label: 'Я працюю з дому саме цього тижня', value: 'this-week' },
@@ -77,7 +77,7 @@ export const placementSteps: QuizStep[] = [
       },
       {
         id: 2,
-        text: '',
+        text: 'Ви запитуєте подругу про вчорашній день. Який варіант звучить правильно?',
         options: [
           { label: 'What you did yesterday?', value: 'what-you-did' },
           { label: 'What did you did yesterday?', value: 'did-you-did' },
@@ -87,7 +87,7 @@ export const placementSteps: QuizStep[] = [
       },
       {
         id: 3,
-        text: "I'm so thirsty!",
+        text: "Що запропонувати другові, який так каже?\nI'm so thirsty!",
         options: [
           { label: 'A glass of water', value: 'water' },
           { label: 'A sandwich', value: 'sandwich' },
@@ -97,7 +97,7 @@ export const placementSteps: QuizStep[] = [
       },
       {
         id: 4,
-        text: 'How often do you go to the gym?',
+        text: 'Яка відповідь підходить до запитання?\nHow often do you go to the gym?',
         options: [
           { label: 'For two hours.', value: 'two-hours' },
           { label: 'Twice a week.', value: 'twice-week' },
@@ -107,7 +107,7 @@ export const placementSteps: QuizStep[] = [
       },
       {
         id: 5,
-        text: "I'm going to call my sister tonight.",
+        text: "Що це означає?\nI'm going to call my sister tonight.",
         options: [
           { label: 'Я планую їй зателефонувати', value: 'plan-call' },
           { label: 'Я вже їй зателефонувала', value: 'already-called' },
@@ -117,7 +117,7 @@ export const placementSteps: QuizStep[] = [
       },
       {
         id: 6,
-        text: '',
+        text: "Як сказати «На моїй вулиці є нова кав'ярня»?",
         options: [
           { label: 'On my street has a new café.', value: 'street-has' },
           { label: 'On my street is new café.', value: 'street-is' },
@@ -378,7 +378,7 @@ export const placementSteps: QuizStep[] = [
       },
       {
         id: 30,
-        text: '',
+        text: 'Яке речення стосується минулого?',
         options: [
           { label: "I'd rather you told me the truth.", value: 'told-truth' },
           { label: "It's high time we left.", value: 'high-time' },
