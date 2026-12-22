@@ -12,6 +12,7 @@ interface CompleteTestRequest {
   test_result: number;
   /** Напр. completed | failed_step_1 — для тексту в полі результату */
   outcome?: string;
+  testVersion?: number;
 }
 
 export async function POST(request: Request) {
@@ -27,7 +28,7 @@ export async function POST(request: Request) {
     }
 
     const body: CompleteTestRequest = await request.json();
-    const { lead_id, test_result, outcome } = body;
+    const { lead_id, test_result, outcome, testVersion } = body;
 
     if (!lead_id || test_result === undefined) {
       return NextResponse.json(
@@ -46,7 +47,7 @@ export async function POST(request: Request) {
     };
 
     // Крок 1: Оновлюємо результат тестування (текстовий формат)
-    const resultText = getResultTextForCRM(test_result, outcome);
+    const resultText = getResultTextForCRM(test_result, outcome, testVersion);
     const updateResultResponse = await fetch(
       `${CRM_BASE_URL}/pipelines/cards/${lead_id}`,
       {

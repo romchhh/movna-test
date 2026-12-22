@@ -20,6 +20,7 @@ interface SaveDataRequest {
   score?: number; // Результат тесту
   /** completed | failed_step_1 | … для CRM / аналітики */
   outcome?: string;
+  testVersion?: number;
   leadId?: number; // ID ліда з CRM
   utmParams?: {
     utm_source?: string;
@@ -43,7 +44,9 @@ export async function POST(request: Request) {
     }
 
     const body: SaveDataRequest = await request.json();
-    const { formData, answers, score, outcome, leadId, utmParams } = body;
+    const { formData, answers, score, outcome, leadId, utmParams, testVersion } = body;
+    const isV3 = Number(testVersion) === 3;
+    const questionCount = isV3 ? 32 : 30;
 
     // Логування для дебагу
     console.log('[Sheets Save API] Request received:', {
@@ -129,18 +132,18 @@ export async function POST(request: Request) {
       crmData.email || '', // F: Email (тільки з CRM)
     ];
 
-    // Додаємо відповіді на 30 питань (G-AJ, індекси 6–35)
-    for (let i = 1; i <= 30; i++) {
+    // Старий тест: 30 питань (G-AJ). Новий тест v3: 32 питання (G-AL).
+    for (let i = 1; i <= questionCount; i++) {
       row.push(answers[i] || '');
     }
 
-    // Результат у колонці AK (індекс 36), outcome — AL (37) за наявності
+    // Результат і outcome одразу після відповідей
     row.push(score !== undefined ? score.toString() : '');
     row.push(outcome || '');
 
     const appendResponse = await sheets.spreadsheets.values.append({
       spreadsheetId: SPREADSHEET_ID,
-      range: `${actualSheetName}!A:AL`,
+      range: isV3 ? `${actualSheetName}!A:AN` : `${actualSheetName}!A:AL`,
       valueInputOption: 'RAW',
       insertDataOption: 'INSERT_ROWS',
       requestBody: {
@@ -265,16 +268,17 @@ export async function POST(request: Request) {
               },
             });
           }
-          // Колонка AK — бал (індекс 36)
+          // Старий тест: бал у AK (36). Новий тест: бал у AM (38).
           if (score !== undefined) {
+            const scoreColumnIndex = isV3 ? 38 : 36;
             requests.push({
               repeatCell: {
                 range: {
                   sheetId: firstSheet?.properties?.sheetId,
                   startRowIndex: rowNumber - 1,
                   endRowIndex: rowNumber,
-                  startColumnIndex: 36,
-                  endColumnIndex: 37,
+                  startColumnIndex: scoreColumnIndex,
+                  endColumnIndex: scoreColumnIndex + 1,
                 },
                 cell: {
                   userEnteredFormat: {
@@ -345,7 +349,7 @@ export async function POST(request: Request) {
             'Content-Type': 'application/json',
           };
 
-          const resultText = getResultTextForCRM(score, outcome);
+          const resultText = getResultTextForCRM(score, outcome, testVersion);
 
           // Level Up 8: pipeline 29, статус "Новий" = 526
           const placementPipelineId = parseInt(
