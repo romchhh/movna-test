@@ -1,0 +1,10 @@
+---
+description: Do not verify changes in the browser unless the user asks
+alwaysApply: true
+---
+
+# Browser checks
+
+Do not open, reload, or inspect the app in the browser after code edits unless the user explicitly asks for a browser check.
+
+If a browser check was not requested, finish the change and report what was updated.

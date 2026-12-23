@@ -348,7 +348,7 @@ export const placementSteps: QuizStep[] = [
     questions: [
       {
         id: 27,
-        text: 'Little did she know what was waiting for her.',
+        text: "Що це означає?\nLittle did she know what was waiting for her.",
         options: [
           { label: 'She knew a few of the details.', value: 'knew-few' },
           { label: 'She had no idea what was coming.', value: 'no-idea' },
@@ -358,7 +358,7 @@ export const placementSteps: QuizStep[] = [
       },
       {
         id: 28,
-        text: 'The launch is bound to cause problems.',
+        text: 'Що людина думає про запуск?\nThe launch is bound to cause problems.',
         options: [
           { label: 'Problems are almost certain.', value: 'almost-certain' },
           { label: 'Problems have already started.', value: 'already-started' },
@@ -368,7 +368,7 @@ export const placementSteps: QuizStep[] = [
       },
       {
         id: 29,
-        text: 'Halfway through the meeting, Solomiia chimed in.',
+        text: 'Що вона зробила?\nHalfway through the meeting, Solomiia chimed in.',
         options: [
           { label: 'She left the room quietly.', value: 'left-room' },
           { label: 'She forgot to mute her phone.', value: 'forgot-mute' },
