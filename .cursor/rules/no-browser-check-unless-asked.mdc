@@ -1,10 +1,12 @@
 ---
-description: Do not verify changes in the browser unless the user asks
 alwaysApply: true
 ---
-
 # Browser checks
 
-Do not open, reload, or inspect the app in the browser after code edits unless the user explicitly asks for a browser check.
+Do not open, reload, inspect, screenshot, or otherwise verify a web app in the browser after code edits unless the user explicitly asks for a browser check.
+
+This applies in every project and every chat. It overrides general instructions to verify UI changes in the browser before finishing.
+
+Do not use browser tools or computer automation for that check unless the user asks.
 
 If a browser check was not requested, finish the change and report what was updated.
