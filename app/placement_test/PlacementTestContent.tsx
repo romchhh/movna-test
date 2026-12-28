@@ -3,7 +3,7 @@
 import { useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 import HeroSection from '@/components/HeroSection';
-import QuizSection from '@/components/QuizSection';
+import QuizSectionV3 from '@/components/QuizSectionV3';
 
 export default function PlacementTestContent() {
   const searchParams = useSearchParams();
@@ -29,7 +29,7 @@ export default function PlacementTestContent() {
     <div style={{ background: '#C7D2DF', minHeight: '100vh', paddingBottom: '70px' }}>
       <HeroSection />
       <div className="mt-8">
-        <QuizSection leadId={leadId} />
+        <QuizSectionV3 leadId={leadId} />
       </div>
     </div>
   );

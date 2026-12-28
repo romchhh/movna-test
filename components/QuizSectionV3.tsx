@@ -191,10 +191,10 @@ export default function QuizSectionV3({ isFormValid = true, formData, leadId }: 
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
       window.setTimeout(() => {
-        router.push(`/placementtest3/results?score=${finalScore}&outcome=${encodeURIComponent(outcome)}`);
+        router.push(`/results?score=${finalScore}&outcome=${encodeURIComponent(outcome)}`);
       }, 220);
     } else {
-      router.push(`/placementtest3/results?score=${finalScore}&outcome=${encodeURIComponent(outcome)}`);
+      router.push(`/results?score=${finalScore}&outcome=${encodeURIComponent(outcome)}`);
     }
   };
 

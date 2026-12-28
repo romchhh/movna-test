@@ -2,7 +2,8 @@
 
 import { useEffect, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import ResultsSection from '@/components/ResultsSection';
+import ResultsSectionV3 from '@/components/ResultsSectionV3';
+import { PLACEMENT_TOTAL_QUESTIONS } from '@/lib/placementQuizDataV3';
 
 function ResultsContent() {
   const router = useRouter();
@@ -13,12 +14,12 @@ function ResultsContent() {
   useEffect(() => {
     const urlScore = searchParams.get('score');
     const urlOutcome = searchParams.get('outcome');
-    const storedScore = sessionStorage.getItem('quizScore');
-    const storedOutcome = sessionStorage.getItem('quizOutcome');
+    const storedScore = sessionStorage.getItem('quizScoreV3');
+    const storedOutcome = sessionStorage.getItem('quizOutcomeV3');
 
     if (urlOutcome) {
       setOutcome(decodeURIComponent(urlOutcome));
-      sessionStorage.setItem('quizOutcome', decodeURIComponent(urlOutcome));
+      sessionStorage.setItem('quizOutcomeV3', decodeURIComponent(urlOutcome));
     } else if (storedOutcome) {
       setOutcome(storedOutcome);
     }
@@ -27,19 +28,19 @@ function ResultsContent() {
       const parsedScore = parseInt(urlScore, 10);
       if (!isNaN(parsedScore)) {
         setScore(parsedScore);
-        sessionStorage.setItem('quizScore', urlScore);
+        sessionStorage.setItem('quizScoreV3', urlScore);
       } else {
-        router.push('/');
+        router.push('/placement_test');
       }
     } else if (storedScore) {
       const parsedScore = parseInt(storedScore, 10);
       if (!isNaN(parsedScore)) {
         setScore(parsedScore);
       } else {
-        router.push('/');
+        router.push('/placement_test');
       }
     } else {
-      router.push('/');
+      router.push('/placement_test');
     }
   }, [searchParams, router]);
 
@@ -116,7 +117,7 @@ function ResultsContent() {
       `}</style>
       
       <div className="results-page-container results-page-enter">
-        <ResultsSection score={score} totalQuestions={30} outcome={outcome} />
+        <ResultsSectionV3 score={score} totalQuestions={PLACEMENT_TOTAL_QUESTIONS} outcome={outcome} />
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ import { Suspense, useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import HeroSection from '@/components/HeroSection';
 import ContactForm from '@/components/ContactForm';
-import QuizSection from '@/components/QuizSection';
+import QuizSectionV3 from '@/components/QuizSectionV3';
 
 interface ContactFormData {
   name: string;
@@ -67,7 +67,7 @@ function PlacementTestWithFormContent() {
       </div>
 
       <div id="quiz-section" style={{ marginTop: '32px' }}>
-        <QuizSection isFormValid={isFormValid} formData={formData} />
+        <QuizSectionV3 isFormValid={isFormValid} formData={formData} />
       </div>
     </div>
   );

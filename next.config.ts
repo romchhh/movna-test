@@ -7,6 +7,20 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: skipTypecheck,
   },
+  async redirects() {
+    return [
+      {
+        source: '/placementtest3',
+        destination: '/placement_test',
+        permanent: false,
+      },
+      {
+        source: '/placementtest3/results',
+        destination: '/results',
+        permanent: false,
+      },
+    ];
+  },
   /** Менше паралельних воркерів при static generation — нижче пікове споживання RAM */
   experimental: {
     cpus: Math.max(1, parseInt(process.env.NEXT_BUILD_CPUS || '1', 10) || 1),

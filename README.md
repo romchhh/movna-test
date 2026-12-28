@@ -70,10 +70,10 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
   - Номер телефону
   - Нік в телеграм через @
   - Нік в інстаграм
-  - тест1 - тест20 (20 columns for quiz answers)
+  - тест1 - тест32 (32 columns for quiz answers)
 
 - **POST `/api/sheets/save`** - Saves quiz data to the sheet:
-  - With form: saves personal data + all 20 quiz answers
+  - With form: saves personal data + all 32 quiz answers
   - Without form: saves only quiz answers, leaves ID в CRM and personal data empty
 
 ### How it works
